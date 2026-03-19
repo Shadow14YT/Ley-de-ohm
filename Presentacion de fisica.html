@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mastering Ohm & Power - Edición Educativa</title>
+    <link href="https://fonts.googleapis.com" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #00d4ff;
+            --secondary: #00ff88;
+            --bg: #020617;
+            --card-bg: #0f172a;
+            --text: #f8fafc;
+            --accent: #38bdf8;
+            --error: #ef4444;
+            --shadow: 0 0 20px rgba(0, 212, 255, 0.2);
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* Menú Lateral */
+        nav {
+            width: 280px;
+            height: 100vh;
+            background: rgba(2, 6, 23, 0.98);
+            padding: 40px 20px;
+            position: fixed;
+            border-right: 2px solid var(--primary);
+            z-index: 100;
+            overflow-y: auto;
+        }
+
+        nav h2 { 
+            font-family: 'Orbitron', sans-serif; 
+            font-size: 0.9rem; 
+            color: var(--primary); 
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+        }
+
+        nav a {
+            display: block;
+            color: #94a3b8;
+            text-decoration: none;
+            margin: 15px 0;
+            font-size: 1.1rem;
+            transition: 0.3s;
+            padding: 10px;
+            border-left: 3px solid transparent;
+        }
+
+        nav a:hover {
+            color: var(--secondary);
+            border-left: 3px solid var(--secondary);
+            background: rgba(0, 255, 136, 0.05);
+        }
+
+        /* Contenido Principal */
+        main {
+            margin-left: 280px;
+            padding: 40px;
+            width: calc(100% - 280px);
+            max-width: 1200px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 50px;
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            border-radius: 20px;
+            border: 1px solid var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            margin: 0;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        section {
+            margin-bottom: 80px;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            border: 1px solid #1e293b;
+            line-height: 1.8;
+        }
+
+        h2 { font-family: 'Orbitron', sans-serif; color: var(--accent); font-size: 1.8rem; margin-top: 0; border-bottom: 1px solid #334155; padding-bottom: 10px; }
+        h3 { color: var(--secondary); margin-top: 25px; }
+
+        p { font-size: 1.15rem; color: #cbd5e1; }
+
+        .highlight { color: var(--primary); font-weight: bold; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .formula-box {
+            background: #020617;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 2.5rem;
+            font-family: 'Orbitron', sans-serif;
+            color: var(--secondary);
+            margin: 30px 0;
+            border: 2px dashed var(--secondary);
+            text-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+        }
+
+        /* Simulador */
+        .simulator {
+            background: #020617;
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid var(--primary);
+            margin-top: 20px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .input-field { flex: 1; min-width: 140px; }
+        label { display: block; margin-bottom: 8px; color: var(--primary); font-weight: bold; }
+        input {
+            width: 100%;
+            padding: 12px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: white;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        button.main-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--primary);
+            color: #020617;
+            border: none;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            font-family: 'Orbitron', sans-serif;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        button.main-btn:hover { background: var(--secondary); box-shadow: 0 0 20px var(--secondary); }
+
+        /* Quiz UI */
+        .quiz-zone { background: #020617; padding: 30px; border-radius: 15px; border: 1px solid #334155; }
+        .q-block { margin-bottom: 45px; }
+        .question { font-size: 1.3rem; font-weight: bold; color: var(--text); margin-bottom: 20px; border-left: 4px solid var(--primary); padding-left: 15px; }
+        
+        .quiz-options { display: flex; flex-direction: column; gap: 12px; }
+        
+        .quiz-btn {
+            background: #1e293b;
+            color: white;
+            border: 1px solid var(--accent);
+            padding: 15px;
+            text-align: left;
+            border-radius: 10px;
+            cursor: pointer;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+
+        .quiz-btn:hover { background: rgba(56, 189, 248, 0.15); transform: translateX(5px); }
+        .quiz-btn.correct { background: var(--secondary) !important; color: #020617; font-weight: bold; border-color: var(--secondary); }
+        .quiz-btn.incorrect { background: var(--error) !important; color: white; border-color: var(--error); }
+        
+        .feedback { margin-top: 15px; font-weight: bold; font-size: 1rem; }
+        #score-counter { 
+            position: sticky; bottom: 20px; background: var(--primary); color: var(--bg); 
+            padding: 20px; border-radius: 15px; font-family: 'Orbitron'; font-size: 1.6rem; 
+            text-align: center; box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+        }
+
+    </style>
+</head>
+<body>
+
+<nav>
+    <h2>⚡ Menú de Temas</h2>
+    <a href="#intro">01. ¿Qué es un Circuito?</a>
+    <a href="#elementos">02. Elementos Básicos</a>
+    <a href="#tipos">03. Tipos de Circuitos</a>
+    <a href="#ohm">04. Ley de Ohm</a>
+    <a href="#potencia">05. Potencia Eléctrica</a>
+    <a href="#seguridad">06. Seguridad Eléctrica</a>
+    <a href="#quiz">07. Examen Final</a>
+</nav>
+
+<main>
+    <header>
+        <div style="color: var(--secondary); font-weight: bold; margin-bottom: 10px; letter-spacing: 3px;">CURSO COMPLETO</div>
+        <h1>Ley de Ohm & Potencia</h1>
+        <p>Entiende cómo se mueve la energía en nuestro mundo digital.</p>
+    </header>
+
+    <!-- TEMA 1: INTRODUCCIÓN -->
+    <section id="intro">
+        <h2>01. ¿Qué es un Circuito Eléctrico?</h2>
+        <p>Imagina un circuito como una <span class="highlight">pista de carreras cerrada</span>. Los electrones son los autos que corren por ella. Si la pista se rompe en cualquier punto, los autos se detienen inmediatamente.</p>
+        <p>Un circuito eléctrico es, por definición, un camino por donde circula la corriente. Para que la electricidad haga su trabajo (como encender un foco), debe salir de un punto con mucha energía, recorrer los componentes y regresar a la fuente.</p>
+        <div class="card">
+            <h3>Dato Clave:</h3>
+            <p>La electricidad siempre busca el camino de menor resistencia para volver a la "tierra" o al polo negativo de la fuente.</p>
+        </div>
+    </section>
+
+    <!-- TEMA 2: ELEMENTOS -->
+    <section id="elementos">
+        <h2>02. Elementos del Circuito</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>1. Fuente de Energía</h3>
+                <p>Es el "corazón" del sistema. Proporciona el <span class="highlight">Voltaje</span> necesario. Ejemplos: Pilas, baterías o el enchufe de tu casa.</p>
+            </div>
+            <div class="card">
+                <h3>2. Conductores</h3>
+                <p>Normalmente cables de cobre. Son las "carreteras" que permiten el flujo libre de electrones gracias a su baja resistencia.</p>
+            </div>
+            <div class="card">
+                <h3>3. La Carga (Receptor)</h3>
+                <p>Es cualquier dispositivo que consume la energía para convertirla en algo útil: luz (foco), calor (parrilla) o movimiento (motor).</p>
+            </div>
+            <div class="card">
+                <h3>4. Interruptor</h3>
+                <p>Es el mecanismo de control. Al "abrir" el circuito, cortamos el camino y la electricidad deja de fluir.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TEMA 3: TIPOS -->
+    <section id="tipos">
+        <h2>03. Tipos de Conexiones</h2>
+        <h3>Circuitos en Serie</h3>
+        <p>Los componentes están conectados uno tras otro. Si quitas un foco, <span class="highlight">todos los demás se apagan</span> porque el camino se rompe. La corriente es igual en todo el camino.</p>
+        
+        <h3>Circuitos en Paralelo</h3>
+        <p>Cada componente tiene su propio camino independiente. Es el sistema usado en las casas; si apagas la luz de tu cuarto, la televisión de la sala sigue encendida. Aquí el <span class="highlight">voltaje es el mismo</span> para todos.</p>
+        
+        <h3>Circuitos Mixtos</h3>
+        <p>Es la combinación de ambos. Se usan en dispositivos complejos como computadoras para gestionar diferentes niveles de energía.</p>
+    </section>
+
+    <!-- TEMA 4: LEY DE OHM -->
+    <section id="ohm">
+        <h2>04. La Ley de Ohm</h2>
+        <p>George Simon Ohm descubrió que existe una relación matemática perfecta entre tres magnitudes:</p>
+        <ul>
+            <li><strong>Voltaje (V):</strong> La fuerza o presión que empuja el flujo (se mide en Volts).</li>
+            <li><strong>Corriente (I):</strong> La cantidad de electrones que pasan por segundo (se mide en Amperes).</li>
+            <li><strong>Resistencia (R):</strong> Qué tanto se opone el material al paso (se mide en Ohms).</li>
+        </ul>
+        <div class="formula-box">V = I × R</div>
+        <p>Si quieres que pase más corriente (I) por un cable, tienes dos opciones: o subes el voltaje (V) para empujar con más fuerza, o bajas la resistencia (R) usando un mejor material.</p>
+
+        <div class="simulator">
+            <h3 style="margin-top:0; color:var(--primary)">🧮 Simulador de Cálculo</h3>
+            <p style="font-size:0.9rem">Introduce dos valores y presiona el botón para hallar el tercero automáticamente.</p>
+            <div class="input-group">
+                <div class="input-field"><label>Voltaje (V)</label><input type="number" id="vIn" placeholder="Ej: 12"></div>
+                <div class="input-field"><label>Corriente (I)</label><input type="number" id="iIn" placeholder="Ej: 2"></div>
+                <div class="input-field"><label>Resistencia (R)</label><input type="number" id="rIn" placeholder="Ej: 6"></div>
+            </div>
+            <button class="main-btn" onclick="resolverOhm()">Calcular Valor Faltante</button>
+            <p id="res-display" style="text-align:center; color:var(--secondary); font-weight:bold; margin-top:15px; font-size:1.2rem;"></p>
+        </div>
+    </section>
+
+    <!-- TEMA 5: POTENCIA -->
+    <section id="potencia">
+        <h2>05. Potencia Eléctrica</h2>
+        <p>La potencia es la medida de <span class="highlight">qué tan rápido</span> un aparato hace su trabajo. Un foco de 100W brilla más que uno de 40W porque consume y transforma la energía más rápido.</p>
+        <div class="formula-box" style="color:var(--primary); border-color:var(--primary)">P = V × I</div>
+        <p>Se mide en <strong>Watts (W)</strong>. Gracias a esta fórmula, puedes saber cuánto consumen tus aparatos y cuánto pagarás en tu recibo de luz.</p>
+    </section>
+
+    <!-- TEMA 6: SEGURIDAD -->
+    <section id="seguridad">
+        <h2>06. Seguridad y Prevención</h2>
+        <p>La electricidad es peligrosa si no se respeta. Aquí tres reglas de oro:</p>
+        <div class="grid">
+            <div class="card">
+                <strong>🚫 No sobrecargar:</strong> Conectar muchos aparatos a un solo enchufe aumenta la corriente, lo que calienta los cables y puede causar incendios.
+            </div>
+            <div class="card">
+                <strong>⚠️ Aislamiento:</strong> Nunca uses cables con el plástico roto. El cuerpo humano es conductor y podrías recibir una descarga.
+            </div>
+            <div class="card">
+                <strong>💧 Agua y Electricidad:</strong> El agua facilita el paso de la corriente hacia tu cuerpo. Mantén tus manos secas siempre.
+            </div>
+        </div>
+    </section>
+
+    <!-- EXAMEN -->
+    <section id="quiz">
+        <h2>07. Examen Final (10 Preguntas)</h2>
+        <div class="quiz-zone">
+            <!-- 1 -->
+            <div class="q-block">
+                <p class="question">1. ¿Qué sucede en un circuito si el camino se rompe?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Correcto! Sin camino cerrado no hay flujo.')">A) La corriente deja de fluir inmediatamente</button>
+                    <button class="quiz-btn" onclick="validar(this, false, 'Incorrecto, la energía necesita un puente.')">B) La electricidad salta por el aire</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 2 -->
+            <div class="q-block">
+                <p class="question">2. ¿Cuál es la unidad de medida de la Corriente?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, false, 'El Voltio mide la fuerza (Voltaje).')">A) Volts (V)</button>
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Exacto! El Ampere mide la intensidad de flujo.')">B) Amperes (A)</button>
+                    <button class="quiz-btn" onclick="validar(this, false, 'El Watt mide la potencia.')">C) Watts (W)</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 3 -->
+            <div class="q-block">
+                <p class="question">3. ¿Qué componente se encarga de controlar (abrir/cerrar) el paso de energía?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, false, 'El cable solo transporta.')">A) El conductor</button>
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Correcto! Como el botón de la luz.')">B) El interruptor</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 4 -->
+            <div class="q-block">
+                <p class="question">4. En un circuito en PARALELO, si un foco se funde:</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, false, 'Eso pasa solo en circuitos en serie.')">A) Todos los demás se apagan</button>
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Correcto! Los demás caminos siguen activos.')">B) Los demás siguen encendidos</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 5 -->
+            <div class="q-block">
+                <p class="question">5. ¿Qué mide la Resistencia eléctrica?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Bien! Es el freno al paso de electrones.')">A) La oposición al paso de la corriente</button>
+                    <button class="quiz-btn" onclick="validar(this, false, 'Eso es el voltaje.')">B) La fuerza de empuje</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 6 -->
+            <div class="q-block">
+                <p class="question">6. Si el Voltaje aumenta y la Resistencia se mantiene igual:</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Sí! Al empujar más fuerte, pasa más corriente.')">A) La corriente aumenta</button>
+                    <button class="quiz-btn" onclick="validar(this, false, 'Incorrecto, la corriente subiría.')">B) La corriente disminuye</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 7 -->
+            <div class="q-block">
+                <p class="question">7. ¿Qué fórmula representa la Potencia Eléctrica?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, false, 'Esa es la Ley de Ohm.')">A) V = I * R</button>
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Correcto! P = V * I')">B) P = V * I</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 8 -->
+            <div class="q-block">
+                <p class="question">8. ¿Por qué no debemos tocar enchufes con las manos mojadas?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Exacto! El agua facilita el paso de la luz a tu cuerpo.')">A) Porque el agua disminuye la resistencia de contacto</button>
+                    <button class="quiz-btn" onclick="validar(this, false, 'Al contrario, ayuda a que pase.')">B) Porque el agua corta la electricidad</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 9 -->
+            <div class="q-block">
+                <p class="question">9. ¿Cuál de estos materiales es un excelente CONDUCTOR?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, false, 'La madera es un aislante.')">A) Madera</button>
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Bien! El cobre es el estándar en cables.')">B) Cobre</button>
+                    <button class="quiz-btn" onclick="validar(this, false, 'El plástico se usa para cubrir cables (aislar).')">C) Plástico</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <!-- 10 -->
+            <div class="q-block">
+                <p class="question">10. ¿Cuál es el objetivo principal de la Ley de Ohm?</p>
+                <div class="quiz-options">
+                    <button class="quiz-btn" onclick="validar(this, true, '¡Correcto! Es la base del diseño eléctrico.')">A) Calcular valores desconocidos en un circuito</button>
+                    <button class="quiz-btn" onclick="validar(this, false, 'No, la luz no se puede crear de la nada.')">B) Hacer que la luz sea gratis</button>
+                </div>
+                <p class="feedback"></p>
+            </div>
+
+            <div id="score-counter">Tu Puntaje: 0 / 10</div>
+        </div>
+    </section>
+</main>
+
+<script>
+    // Lógica Simulador
+    function resolverOhm() {
+        let v = parseFloat(document.getElementById('vIn').value);
+        let i = parseFloat(document.getElementById('iIn').value);
+        let r = parseFloat(document.getElementById('rIn').value);
+        let out = document.getElementById('res-display');
+
+        if (!isNaN(i) && !isNaN(r)) {
+            v = i * r;
+            out.innerText = "⚡ Voltaje Resultante = " + v.toFixed(2) + " V";
+            document.getElementById('vIn').value = v.toFixed(2);
+        } else if (!isNaN(v) && !isNaN(r)) {
+            i = v / r;
+            out.innerText = "⚡ Corriente Resultante = " + i.toFixed(2) + " A";
+            document.getElementById('iIn').value = i.toFixed(2);
+        } else if (!isNaN(v) && !isNaN(i)) {
+            r = v / i;
+            out.innerText = "⚡ Resistencia Resultante = " + r.toFixed(2) + " Ω";
+            document.getElementById('rIn').value = r.toFixed(2);
+        } else {
+            out.innerText = "❌ Ingresa al menos 2 valores";
+        }
+    }
+
+    // Lógica Quiz
+    let puntos = 0;
+    let totalPreguntas = 10;
+
+    function validar(btn, esCorrecto, msj) {
+        const contenedor = btn.parentElement;
+        const botones = contenedor.querySelectorAll('.quiz-btn');
+        const feedback = contenedor.nextElementSibling;
+
+        botones.forEach(b => b.style.pointerEvents = 'none');
+
+        if (esCorrecto) {
+            btn.classList.add('correct');
+            feedback.style.color = 'var(--secondary)';
+            feedback.innerText = "✔ " + msj;
+            puntos++;
+        } else {
+            btn.classList.add('incorrect');
+            feedback.style.color = 'var(--error)';
+            feedback.innerText = "✘ " + msj;
+        }
+
+        document.getElementById('score-counter').innerText = "Tu Puntaje: " + puntos + " / " + totalPreguntas;
+    }
+</script>
+
+</body>
+</html>
